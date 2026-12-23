@@ -8,6 +8,7 @@ import supervisely as sly
 from supervisely.io.fs import get_file_ext, get_file_name, get_file_name_with_ext, silent_remove
 
 import sly_globals as g
+from safe_archive import extract_archive
 
 
 def get_project_name_from_input_path(input_path: str) -> str:
@@ -120,7 +121,8 @@ def download_data_from_team_files(api: sly.Api, task_id: int, save_path: str) ->
         )
         if is_archive(local_save_path):
             save_archive_path = local_save_path
-            sly.fs.unpack_archive(save_archive_path, extrack_dir)
+            extract_archive(save_archive_path, extrack_dir)
+            sly.fs.remove_junk_from_dir(extrack_dir)
             silent_remove(save_archive_path)
         elif local_save_path.endswith(".nii.gz") or local_save_path.endswith(".nii"):
             file_name = get_file_name_with_ext(local_save_path)
