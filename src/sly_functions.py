@@ -8,7 +8,10 @@ import supervisely as sly
 from supervisely.io.fs import get_file_ext, get_file_name, get_file_name_with_ext, silent_remove
 
 import sly_globals as g
-from safe_archive import extract_archive
+from safe_archive import extract_archive, guard_team_files_archives
+
+
+guard_team_files_archives()
 
 
 def get_project_name_from_input_path(input_path: str) -> str:
